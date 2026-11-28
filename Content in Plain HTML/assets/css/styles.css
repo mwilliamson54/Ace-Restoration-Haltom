@@ -3,6 +3,35 @@
    Inspired by Mezan design tokens & visual hierarchy
    ========================================================================== */
 
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/outfit-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/assets/fonts/outfit-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/assets/fonts/outfit-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/assets/fonts/outfit-700.woff2') format('woff2');
+}
+
 :root {
   /* Extracted Mezan Palette */
   --color-dark: #222222;
@@ -1296,3 +1325,110 @@ p:last-child {
     transform: none;
   }
 }
+
+/* Service Area Dotted-Boundary Map */
+.service-map-section {
+  padding: var(--section-py) 0;
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.service-map-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.service-map-header h2 {
+  margin-bottom: 0.35rem;
+}
+
+.service-map-header p {
+  margin-bottom: 0;
+  color: var(--color-muted);
+  max-width: 660px;
+}
+
+.service-map-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-dark);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  padding: 0.45rem 0.95rem;
+}
+
+.service-map-legend__swatch {
+  width: 24px;
+  height: 0;
+  border-top: 3px dotted #1d4ed8;
+  display: inline-block;
+}
+
+.service-area-map {
+  width: 100%;
+  height: 400px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  background: #eaf3fb;
+  z-index: 1;
+}
+
+@media (max-width: 640px) {
+  .service-area-map {
+    height: 320px;
+  }
+}
+
+.service-map-footer {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.service-map-footer a {
+  color: var(--color-blue);
+  font-weight: 600;
+}
+
+/* Reviews Pagination */
+.reviews-pagination {
+  margin-top: 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.reviews-pagination__count {
+  font-size: 0.92rem;
+  color: var(--color-muted);
+  font-weight: 500;
+}
+
+.reviews-pagination__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.review-card.is-hidden-review {
+  display: none;
+}
+

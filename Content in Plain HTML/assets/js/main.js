@@ -174,4 +174,82 @@
         });
     });
   }
+
+  // Avatar image fallback without inline onerror handlers
+  document.querySelectorAll('img[data-avatar-fallback]').forEach(function (img) {
+    img.addEventListener('error', function () {
+      img.style.display = 'none';
+      if (img.nextElementSibling) {
+        img.nextElementSibling.style.display = 'flex';
+      }
+    });
+    if (img.complete && img.naturalWidth === 0) {
+      img.style.display = 'none';
+      if (img.nextElementSibling) {
+        img.nextElementSibling.style.display = 'flex';
+      }
+    }
+  });
+
+  // Reviews page pagination (show 18 initially, expand on demand)
+  var reviewsGrid = document.querySelector('[data-reviews-grid]');
+  if (reviewsGrid) {
+    var cards = Array.prototype.slice.call(reviewsGrid.querySelectorAll('.review-card'));
+    var PAGE_SIZE = 18;
+    if (cards.length > PAGE_SIZE) {
+      var shown = PAGE_SIZE;
+      cards.forEach(function (card, idx) {
+        if (idx >= shown) card.classList.add('is-hidden-review');
+      });
+
+      var wrap = document.createElement('div');
+      wrap.className = 'reviews-pagination';
+
+      var countEl = document.createElement('div');
+      countEl.className = 'reviews-pagination__count';
+
+      var actionsEl = document.createElement('div');
+      actionsEl.className = 'reviews-pagination__actions';
+
+      var moreBtn = document.createElement('button');
+      moreBtn.type = 'button';
+      moreBtn.className = 'btn btn--primary';
+      moreBtn.textContent = 'Load More Reviews';
+
+      var allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = 'btn btn--outline';
+      allBtn.textContent = 'Show All ' + cards.length + ' Reviews';
+
+      function updatePagination() {
+        countEl.textContent = 'Showing ' + Math.min(shown, cards.length) + ' of ' + cards.length + ' verified Google reviews';
+        if (shown >= cards.length) {
+          moreBtn.style.display = 'none';
+          allBtn.style.display = 'none';
+        }
+      }
+
+      moreBtn.addEventListener('click', function () {
+        var next = Math.min(shown + PAGE_SIZE, cards.length);
+        for (var i = shown; i < next; i++) {
+          cards[i].classList.remove('is-hidden-review');
+        }
+        shown = next;
+        updatePagination();
+      });
+
+      allBtn.addEventListener('click', function () {
+        cards.forEach(function (c) { c.classList.remove('is-hidden-review'); });
+        shown = cards.length;
+        updatePagination();
+      });
+
+      actionsEl.appendChild(moreBtn);
+      actionsEl.appendChild(allBtn);
+      wrap.appendChild(countEl);
+      wrap.appendChild(actionsEl);
+      reviewsGrid.parentNode.insertBefore(wrap, reviewsGrid.nextSibling);
+      updatePagination();
+    }
+  }
 })();
