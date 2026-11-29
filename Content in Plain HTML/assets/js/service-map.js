@@ -223,7 +223,7 @@
         weight: 2,
         fillColor: '#FFC527',
         fillOpacity: 1
-      }).addTo(map).bindPopup('<strong>Home Mold Water Fire Damage</strong><br>3924 Sandshell Dr #5800, Fort Worth, TX 76137<br><a href="tel:+14694811273">(469) 481-1273</a>');
+      }).addTo(map).bindPopup('<strong>Home Mold Water Fire Damage</strong><br>3924 Sandshell Dr #5800, Fort Worth, TX 76137<br><a href="tel:+14695555555">(469) 555 - 5555</a>');
 
       map.fitBounds(outer.getBounds(), { padding: [24, 24] });
     } else {
@@ -242,7 +242,7 @@
         weight: 2,
         fillColor: '#FFC527',
         fillOpacity: 1
-      }).addTo(map).bindPopup('<strong>' + city.name + ' Coverage</strong><br>24/7 Emergency Restoration<br><a href="tel:+14694811273">(469) 481-1273</a>').openPopup();
+      }).addTo(map).bindPopup('<strong>' + city.name + ' Coverage</strong><br>24/7 Emergency Restoration<br><a href="tel:+14695555555">(469) 555 - 5555</a>').openPopup();
 
       map.fitBounds(poly.getBounds(), { padding: [36, 36] });
     }
