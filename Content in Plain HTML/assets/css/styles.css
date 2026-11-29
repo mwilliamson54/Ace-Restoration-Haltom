@@ -322,32 +322,35 @@ p:last-child {
 
 .site-header__inner {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
   gap: 1.5rem;
-  min-height: 76px;
+  height: 76px; /* fixed height to match header */
 }
+
 
 .brand {
   display: inline-flex;
-  align-items: center;
+  align-items: stretch;
   gap: 0.7rem;
   color: var(--color-dark);
   text-decoration: none;
   flex-shrink: 0;
 }
 
+
 .brand:hover {
   color: var(--color-dark);
 }
 
 .brand__mark {
-  width: 74px;
-  height: 74px;
+  height: 100%;
+  width: auto;
   flex-shrink: 0;
   object-fit: contain;
   border-radius: 6px;
 }
+
 
 @media (max-width: 480px) {
   .brand__mark {
