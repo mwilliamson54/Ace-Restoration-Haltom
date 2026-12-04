@@ -18,7 +18,7 @@ export async function onRequestPost(context) {
 
     if (!context.env.RESEND_API) {
       return Response.json(
-        { ok: false, error: 'Email service is not configured. Please call (469) 555 - 5555.' },
+        { ok: false, error: 'Email service is not configured. Please call (469) 481-1273.' },
         { status: 500 }
       );
     }
@@ -58,7 +58,7 @@ export async function onRequestPost(context) {
       return Response.json(
         {
           ok: false,
-          error: errBody.message || 'Unable to send your enquiry right now. Please call (469) 555 - 5555.'
+          error: errBody.message || 'Unable to send your enquiry right now. Please call (469) 481-1273.'
         },
         { status: 502 }
       );
@@ -67,7 +67,7 @@ export async function onRequestPost(context) {
     return Response.json({ ok: true });
   } catch {
     return Response.json(
-      { ok: false, error: 'Unexpected server error. Please call (469) 555 - 5555.' },
+      { ok: false, error: 'Unexpected server error. Please call (469) 481-1273.' },
       { status: 500 }
     );
   }

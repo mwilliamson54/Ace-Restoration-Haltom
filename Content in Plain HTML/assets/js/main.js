@@ -137,7 +137,7 @@
       var action = contactForm.getAttribute('action');
       if (!action || action === '#') {
         statusBox.className = 'form-status form-status--error is-visible';
-        statusBox.textContent = 'Form endpoint is not configured. Please call (469) 555 - 5555.';
+        statusBox.textContent = 'Form endpoint is not configured. Please call (469) 481-1273.';
         return;
       }
 
@@ -158,16 +158,16 @@
         .then(function (result) {
           if (result.ok && result.data && result.data.ok) {
             statusBox.className = 'form-status form-status--info is-visible';
-            statusBox.textContent = 'Thank you. Your restoration enquiry has been sent. For urgent help, call (469) 555 - 5555.';
+            statusBox.textContent = 'Thank you. Your restoration enquiry has been sent. For urgent help, call (469) 481-1273.';
             contactForm.reset();
           } else {
             statusBox.className = 'form-status form-status--error is-visible';
-            statusBox.textContent = (result.data && result.data.error) || 'Could not send enquiry. Please call (469) 555 - 5555.';
+            statusBox.textContent = (result.data && result.data.error) || 'Could not send enquiry. Please call (469) 481-1273.';
           }
         })
         .catch(function () {
           statusBox.className = 'form-status form-status--error is-visible';
-          statusBox.textContent = 'Network error. Please call (469) 555 - 5555 directly.';
+          statusBox.textContent = 'Network error. Please call (469) 481-1273 directly.';
         })
         .finally(function () {
           if (submitBtn) submitBtn.disabled = false;
